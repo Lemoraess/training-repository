@@ -2,8 +2,6 @@ import FormTasks from "./formTasks";
 import Date from "./Date";
 
 export default function Home() {
-  const tasks = [];
-
   return (
     <div className="m-9">
       <h1 className="text-center underline mt-3">To Do list</h1>

@@ -5,15 +5,17 @@ import { revalidatePath } from "next/cache";
 // Simulando um "banco de dados" simples (em produção use Prisma/ORM)
 let tasks = [];
 
+export async function getTasks() {
+  return tasks;
+}
+
 export async function addTask(formData) {
-  const newTask = {
+  tasks.push({
     id: Date.now(),
     text: formData.get("task"),
     completed: false,
-  };
-
-  tasks.push(newTask);
-  revalidatePath("/"); // Atualiza a UI
+  });
+  revalidatePath("/");
 }
 
 export async function toggleTask(id) {
